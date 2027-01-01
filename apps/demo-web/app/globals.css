@@ -1,0 +1,628 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f5f6f6, #0d0f0f);
+  --surface: light-dark(#ffffff, #151818);
+  --hover: light-dark(#f0f3f2, #1d2121);
+  --text: light-dark(#161a19, #eceeed);
+  --muted: light-dark(#5b6563, #9aa4a1);
+  --line: light-dark(#e1e5e4, #272c2b);
+  --accent: light-dark(#0f5c43, #6fcaa4);
+  --on-accent: light-dark(#ffffff, #0b1f17);
+  --good: light-dark(#0f6b4c, #6fcaa4);
+  --review: light-dark(#8a5300, #e9b765);
+  --problem: light-dark(#b3311b, #ff9680);
+}
+
+/* The visitor's choice. Without one, the device decides. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font:
+    0.875rem/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+ul,
+ol,
+dl,
+dd {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.good {
+  --tone: var(--good);
+}
+
+.review {
+  --tone: var(--review);
+}
+
+.problem {
+  --tone: var(--problem);
+}
+
+.waiting {
+  --tone: var(--muted);
+}
+
+/* Top bar */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.topbar h1 {
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.topbar p {
+  display: none;
+  color: var(--muted);
+}
+
+.logo {
+  width: 1.625rem;
+  height: 1.625rem;
+  fill: var(--accent);
+}
+
+.logo path {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.themes {
+  display: flex;
+  margin-left: auto;
+  padding: 0.125rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.themes button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+}
+
+.themes button:hover {
+  color: var(--text);
+}
+
+.themes button[aria-pressed='true'] {
+  background: var(--line);
+  color: var(--text);
+}
+
+.themes svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Left: what to simulate */
+
+.simulate {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.group {
+  margin-top: 0.625rem;
+}
+
+.group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-bottom: 0.375rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.group h3::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+/* One bordered list per group, not a box per button. */
+.scenarios {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.scenarios button {
+  display: grid;
+  width: 100%;
+  padding: 0.4375rem 0.75rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.scenarios button + button {
+  border-top: 1px solid var(--line);
+}
+
+.scenarios button:hover:enabled {
+  background: var(--hover);
+}
+
+.scenarios button:focus-visible {
+  outline-offset: -2px;
+}
+
+.scenarios button:disabled {
+  opacity: 0.6;
+}
+
+.scenarios strong {
+  font-weight: 500;
+}
+
+.scenarios span,
+.left,
+.rule p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.left,
+.rule {
+  margin-top: 0.75rem;
+}
+
+.rule h3 {
+  font-size: 0.8125rem;
+}
+
+/* Right: the purchases */
+
+.results {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.875rem;
+}
+
+.toolbar > div {
+  flex: 1 1 14rem;
+}
+
+.toolbar p {
+  min-height: 1.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.counts {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.counts div {
+  display: grid;
+}
+
+.counts dt {
+  order: 1;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.counts dd {
+  color: var(--tone, var(--muted));
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.primary {
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.primary:hover:enabled {
+  filter: brightness(1.1);
+}
+
+.primary:disabled {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.table,
+.empty {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.columns {
+  display: none;
+}
+
+.purchase {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.purchase + .purchase {
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  display: grid;
+  align-content: start;
+}
+
+time {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.steps dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.steps dd {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-weight: 500;
+}
+
+/* Normal values stay quiet. Only what needs attention gets colour. */
+.steps dd.review,
+.steps dd.problem {
+  color: var(--tone);
+}
+
+.icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon circle {
+  opacity: 0.45;
+}
+
+.steps,
+.why,
+.next,
+.timeline {
+  grid-column: 1 / -1;
+}
+
+.status {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  justify-self: start;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  color: var(--tone);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.why,
+.next {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.why strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.next span {
+  margin-right: 0.25rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.timeline {
+  font-size: 0.8125rem;
+}
+
+.timeline summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.timeline summary:hover {
+  color: var(--text);
+}
+
+.timeline ol {
+  margin-top: 0.5rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  padding: 0.1875rem 0;
+}
+
+code {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.empty {
+  padding: 2rem 1.5rem;
+}
+
+.empty h3 {
+  font-size: 1rem;
+}
+
+.empty ol {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin-top: 0.875rem;
+  counter-reset: step;
+}
+
+.empty li {
+  position: relative;
+  padding-left: 2.25rem;
+  color: var(--muted);
+  counter-increment: step;
+}
+
+.empty li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.empty strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Always on screen, wherever the click was. */
+.error {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: 26rem;
+  margin-left: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--problem);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  color: var(--problem);
+  font-weight: 500;
+}
+
+@media (min-width: 45rem) {
+  .topbar p {
+    display: block;
+  }
+
+  .topbar p::before {
+    content: '';
+    display: inline-block;
+    height: 0.875rem;
+    margin-right: 0.625rem;
+    border-left: 1px solid var(--line);
+    vertical-align: -0.125rem;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .timeline li {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+}
+
+/* What to simulate stays on the left while the purchases scroll. */
+@media (min-width: 60rem) {
+  main {
+    display: grid;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    min-height: calc(100vh - 3.25rem);
+  }
+
+  .simulate {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .simulate,
+  .toolbar {
+    position: sticky;
+    top: 0;
+  }
+
+  .simulate {
+    align-self: start;
+    min-height: calc(100vh - 3.25rem);
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .toolbar {
+    z-index: 1;
+    margin: -1rem -1.25rem 0;
+    padding: 0.875rem 1.25rem;
+    background: var(--page);
+  }
+}
+
+/* A table: the column names are shown once, on top. */
+@media (min-width: 75rem) {
+  .columns,
+  .purchase {
+    display: grid;
+    grid-template-columns: 11rem repeat(4, minmax(0, 1fr)) 8rem;
+    gap: 0.25rem 1rem;
+    padding: 0.625rem 1rem;
+  }
+
+  .columns {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .name {
+    grid-row: span 3;
+  }
+
+  .steps {
+    grid-row: 1;
+    grid-column: 2 / 6;
+  }
+
+  .steps dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .status {
+    grid-column: 6;
+    margin-top: -0.0625rem;
+  }
+
+  .why {
+    grid-column: 2 / 5;
+  }
+
+  .next {
+    grid-row: 2 / 4;
+    grid-column: 5 / 7;
+  }
+
+  .timeline {
+    grid-column: 2 / 5;
+  }
+}
